@@ -59,6 +59,11 @@ export default function ItemsSection({
     }
   };
 
+  // esc on the item name empties the whole row
+  const clearRow = (key) => {
+    ["itemName", "quantity", "rate", "per"].forEach((field) => onUpdate(key, field, ""));
+  };
+
   const addAndFocus = () => {
     onAdd();
     setTimeout(() => focusAtStart(rowRefs.current[items.length]?.name, { smoothScroll: true }), 0);
@@ -106,6 +111,7 @@ export default function ItemsSection({
                   onUpdate(item.key, "rate", "");
                   onUpdate(item.key, "per", "");
                 }}
+                onClear={() => clearRow(item.key)}
               />
               <input
                 ref={(element) => setCellRef(index, "quantity", element)}

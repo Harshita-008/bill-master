@@ -103,7 +103,7 @@ describe("shortcuts on a saved bill opened with Edit", () => {
     expect(screen.getByLabelText("Rate for item 2").value).toBe("120");
   });
 
-  it("Tab adds a row, Enter on an empty name goes to charges, then previous amount and the print buttons", async () => {
+  it("Tab adds a row, Enter on an empty name goes to charges, then previous amount, amount received and the print buttons", async () => {
     const user = userEvent.setup();
     await openSavedBillForEdit();
     screen.getByLabelText("Per for item 2").focus();
@@ -115,6 +115,8 @@ describe("shortcuts on a saved bill opened with Edit", () => {
     expect(document.activeElement).toBe(screen.getByLabelText("Charge name 2"));
     await user.keyboard("{Enter}");
     expect(document.activeElement).toBe(screen.getByLabelText("Previous amount"));
+    await user.keyboard("{Enter}");
+    expect(document.activeElement).toBe(screen.getByLabelText("Amount received"));
     await user.keyboard("{Enter}");
     expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Print$/ }));
     await user.keyboard("{ArrowRight}");

@@ -1,6 +1,6 @@
 // how much one row adds to the bill
 function rowAmount(row) {
-  if (row.kind === "previous") return Number(row.value) || 0;
+  if (row.kind === "adjustment") return Number(row.value) || 0;
   return Number(row.value?.amount) || 0;
 }
 

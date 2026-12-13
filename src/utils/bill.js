@@ -19,6 +19,7 @@ export function createEmptyBill() {
     items: [emptyItem()],
     charges: [emptyCharge()],
     previousAmount: "",
+    amountReceived: "",
   };
 }
 
@@ -38,14 +39,16 @@ export function prepareBill(bill) {
   const itemsTotal = items.reduce((sum, item) => sum + item.amount, 0);
   const chargesTotal = charges.reduce((sum, charge) => sum + charge.amount, 0);
   const previousAmount = Number(bill.previousAmount) || 0;
+  const amountReceived = Number(bill.amountReceived) || 0;
   return {
     ...bill,
     items,
     charges,
     previousAmount,
+    amountReceived,
     itemsTotal,
     chargesTotal,
-    grandTotal: itemsTotal + chargesTotal + previousAmount,
+    grandTotal: itemsTotal + chargesTotal + previousAmount + amountReceived,
   };
 }
 
@@ -53,6 +56,7 @@ export function hydrateBill(bill) {
   return {
     ...bill,
     previousAmount: bill.previousAmount || "",
+    amountReceived: bill.amountReceived || "",
     items: bill.items.map((item) => ({
       ...item,
       quantity: item.quantity || "",

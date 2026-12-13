@@ -72,6 +72,23 @@ describe("BillDocument", () => {
     expect(screen.queryByText("-100.00")).toBeNull();
   });
 
+  it("prints amount received below previous amount", () => {
+    const { container } = render(React.createElement(BillDocument, {
+      bill: {
+        companyName: "Acme Traders",
+        items: [],
+        charges: [],
+        previousAmount: 500,
+        amountReceived: -200,
+        grandTotal: 300,
+      },
+    }));
+
+    const labels = [...container.querySelectorAll(".invoice-adjustment-label")].map((cell) => cell.textContent);
+    expect(labels).toEqual(["Previous amount", "Amount received"]);
+    expect(screen.getByText("-200.00")).toBeTruthy();
+  });
+
   it("shows brought forward at the top and carried forward at the bottom of a middle page", () => {
     const { container } = render(React.createElement(BillDocument, {
       bill: { companyName: "Acme", items: [], charges: [], grandTotal: 900 },

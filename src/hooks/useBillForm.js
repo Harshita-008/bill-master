@@ -32,6 +32,7 @@ export default function useBillForm(initialBill) {
     preparedBill: totals,
     setCompanyName: (companyName) => setBill((current) => ({ ...current, companyName })),
     setPreviousAmount: (previousAmount) => setBill((current) => ({ ...current, previousAmount })),
+    setAmountReceived: (amountReceived) => setBill((current) => ({ ...current, amountReceived })),
     updateItem,
     addItem: () => setBill((current) => ({ ...current, items: [...current.items, emptyItem()] })),
     removeItem: (key) => setBill((current) => ({

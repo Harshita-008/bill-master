@@ -8,7 +8,7 @@ describe("page totals", () => {
     const pages = [
       [item(100), item(200)],
       [item(50)],
-      [item(25), { kind: "charge", value: { amount: 10 } }, { kind: "previous", value: -5 }],
+      [item(25), { kind: "charge", value: { amount: 10 } }, { kind: "adjustment", value: -5 }],
     ];
 
     expect(pageTotals(pages)).toEqual([

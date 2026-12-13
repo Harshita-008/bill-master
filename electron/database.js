@@ -8,6 +8,7 @@ import { splitOldDatabase } from "./db/split-old-database.js";
 
 export {
   clearBills, deleteBill, getBill, getBills, listBillActivity, recordBillActivity, saveBill,
+  setItemDelivered,
 } from "./db/bills-db.js";
 export {
   deleteChallan, getChallan, getChallans, listChallanActivity, recordChallanActivity, saveChallan,

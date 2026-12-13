@@ -26,11 +26,14 @@ export function createBillRows(bill) {
     key: `charge-${charge.key || charge.id || index}-${index}`,
     value: charge,
   }));
-  const previousRows = Number(bill.previousAmount) !== 0
-    ? [{ kind: "previous", key: "previous-amount", value: bill.previousAmount }]
-    : [];
+  const adjustmentRows = [
+    { label: "Previous amount", key: "previous-amount", value: bill.previousAmount },
+    { label: "Amount received", key: "amount-received", value: bill.amountReceived },
+  ]
+    .filter((row) => Number(row.value))
+    .map((row) => ({ kind: "adjustment", ...row }));
 
-  return [...itemRows, ...chargeRows, ...previousRows];
+  return [...itemRows, ...chargeRows, ...adjustmentRows];
 }
 
 // every page ends with a total row (carried forward, or the final total),

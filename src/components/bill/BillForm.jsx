@@ -4,7 +4,8 @@ import ItemsSection from "./ItemsSection";
 import ChargesSection from "./ChargesSection";
 import LedgerAutocomplete from "./LedgerAutocomplete";
 import LedgerDialog from "./LedgerDialog";
-import PreviousAmountField from "./PreviousAmountField";
+import AdjustmentField from "./AdjustmentField";
+import { api } from "../../services/api";
 import { formatCurrency } from "../../utils/formatters";
 import { focusAtStart, prepareOverwriteOnType } from "../../utils/focus";
 
@@ -25,9 +26,17 @@ export default function BillForm({
   const firstChargeInputRef = useRef(null);
   const lastChargeInputRef = useRef(null);
   const fallbackPrintButtonRef = useRef(null);
-  const fallbackPreviousAmountInputRef = useRef(null);
+  const previousAmountInputRef = useRef(null);
+  const fallbackReceivedInputRef = useRef(null);
   const printButtonRef = providedPrintButtonRef || fallbackPrintButtonRef;
-  const previousAmountInputRef = providedLastChargeInputRef || fallbackPreviousAmountInputRef;
+  // backspace on print comes back to the last box, amount received
+  const amountReceivedInputRef = providedLastChargeInputRef || fallbackReceivedInputRef;
+
+  // open with the cursor on the ledger name, even after printing
+  useEffect(() => {
+    api.focusApp();
+    focusAtStart(ledgerInputRef.current);
+  }, []);
 
   useEffect(() => {
     onBillChange(form.preparedBill);
@@ -106,12 +115,23 @@ export default function BillForm({
             lastInputRef={lastChargeInputRef}
             printButtonRef={previousAmountInputRef}
           />
-          <PreviousAmountField
+          <AdjustmentField
+            id="previousAmount"
+            label="Previous amount"
             value={form.bill.previousAmount}
             onChange={form.setPreviousAmount}
             inputRef={previousAmountInputRef}
             previousInputRef={lastChargeInputRef}
-            printButtonRef={printButtonRef}
+            nextRef={amountReceivedInputRef}
+          />
+          <AdjustmentField
+            id="amountReceived"
+            label="Amount received"
+            value={form.bill.amountReceived}
+            onChange={form.setAmountReceived}
+            inputRef={amountReceivedInputRef}
+            previousInputRef={previousAmountInputRef}
+            nextRef={printButtonRef}
           />
         </div>
         <div className="grand-total">

@@ -14,6 +14,7 @@ export default function PaginatedBill({
   pageSize = "A6",
   scale = 1,
   onPageCountChange,
+  onToggleDelivered,
 }) {
   const measurementRef = useRef(null);
   const allRows = useMemo(() => createBillRows(bill || {}), [bill]);
@@ -91,6 +92,7 @@ export default function PaginatedBill({
               pageCount={pages.length}
               broughtForward={index > 0 ? totals[index].broughtForward : null}
               carriedForward={index < pages.length - 1 ? totals[index].carriedForward : null}
+              onToggleDelivered={onToggleDelivered}
             />
           ))}
         </div>

@@ -36,6 +36,7 @@ import {
   recordChallanActivity,
   saveBill,
   saveChallan,
+  setItemDelivered,
   updateItem,
   updateItems,
   updateLedger,
@@ -68,6 +69,7 @@ function registerHandlers() {
   ipcMain.handle("bills:list", () => getBills());
   ipcMain.handle("bills:get", (_, id) => getBill(id));
   ipcMain.handle("bills:delete", (_, id) => deleteBill(id));
+  ipcMain.handle("bills:item-delivered", (_, itemId, delivered) => setItemDelivered(itemId, delivered));
   ipcMain.handle("items:list", (_, query, limit) => getItems(query, limit));
   ipcMain.handle("items:add", (_, names) => addItems(names));
   ipcMain.handle("items:import", (_, entries) => importItems(entries));
@@ -90,6 +92,10 @@ function registerHandlers() {
   });
   ipcMain.handle("print", (event, options) => printPage(event.sender, options));
   ipcMain.handle("app:quit", () => app.quit());
+  // the printer can take the keyboard away, so the editor asks for it back
+  ipcMain.handle("app:focus", () => {
+    if (mainWindow) bringToFront(mainWindow);
+  });
   ipcMain.handle("activity:record", (_, kind, entry) => (
     kind === "challan" ? recordChallanActivity(entry) : recordBillActivity(entry)
   ));

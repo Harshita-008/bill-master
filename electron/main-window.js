@@ -43,4 +43,5 @@ export function bringToFront(window) {
   if (window.isMinimized()) window.restore();
   window.show();
   window.focus();
+  window.webContents.focus();
 }

@@ -79,6 +79,31 @@ describe("BillForm", () => {
     expect(previousAmount.value).toBe("");
   });
 
+  it("adds amount received below previous amount, + adds and - subtracts", async () => {
+    const user = userEvent.setup();
+    const onBillChange = vi.fn();
+    render(React.createElement(BillForm, { onBillChange }));
+
+    await user.type(screen.getByLabelText("Item name 1"), "Cement");
+    await user.type(screen.getByLabelText("Quantity for item 1"), "2");
+    await user.type(screen.getByLabelText("Rate for item 1"), "250");
+    await user.type(screen.getByLabelText("Previous amount"), "100{Enter}");
+
+    const received = screen.getByLabelText("Amount received");
+    expect(document.activeElement).toBe(received);
+    await user.keyboard("-300");
+    expect(onBillChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      previousAmount: 100,
+      amountReceived: -300,
+      grandTotal: 300,
+    }));
+
+    await user.keyboard("{Escape}");
+    expect(received.value).toBe("");
+    await user.keyboard("{Backspace}");
+    expect(document.activeElement).toBe(screen.getByLabelText("Previous amount"));
+  });
+
   it("subtracts negative charge and previous amounts from the bill total", async () => {
     const user = userEvent.setup();
     const onBillChange = vi.fn();

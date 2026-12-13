@@ -19,6 +19,7 @@ export default function ItemAutocomplete({
   suggestionHost,
   onItemSelect = () => {},
   onItemDeleted = () => {},
+  onClear = () => onChange(""),
   onFocus = () => {},
 }) {
   const [options, setOptions] = useState([]);
@@ -70,6 +71,7 @@ export default function ItemAutocomplete({
     setError("");
     onChange(option.name);
     onItemSelect(option);
+    setActiveIndex(null);
     setOpen(false);
     setTimeout(onEnter, 0);
   };
@@ -125,7 +127,7 @@ export default function ItemAutocomplete({
       setSelectedItem(null);
       setActiveIndex(null);
       setOpen(false);
-      onChange("");
+      onClear();
     }
   };
 
@@ -188,7 +190,12 @@ export default function ItemAutocomplete({
             suppressNextSearch.current = true;
             setSelectedItem(item || { ...selectedItem, name });
             onChange(name);
-            if (item) onItemSelect(item);
+            if (item) {
+              onItemSelect(item);
+              // keep the list in step, so enter does not bring back the old rate
+              setOptions((list) => list.map((option) => (option.id === item.id ? item : option)));
+              setActiveIndex(null);
+            }
             setEditOpen(false);
             setTimeout(() => fieldRef.current?.focus(), 0);
           }}

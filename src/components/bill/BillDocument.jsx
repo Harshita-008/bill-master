@@ -1,5 +1,6 @@
 import { formatAmount, formatAmountOrBlank, formatDateOnly } from "../../utils/formatters";
 import { createBillRows } from "../../utils/billPagination";
+import DeliveredBox from "./DeliveredBox";
 import TotalRow from "./TotalRow";
 
 export default function BillDocument({
@@ -14,6 +15,7 @@ export default function BillDocument({
   pageCount,
   broughtForward = null,
   carriedForward = null,
+  onToggleDelivered,
 }) {
   return (
     <article
@@ -54,9 +56,18 @@ export default function BillDocument({
                 <tr key={row.key} data-bill-row data-row-key={row.key}>
                   <td>{item.quantity || ""}</td>
                   <td>{item.per}</td>
-                  <td className="item-document-name-cell">{item.itemName}</td>
+                  <td className="item-document-name-cell">
+                    <span className={onToggleDelivered && item.delivered ? "delivered-mark" : undefined}>
+                      {item.itemName}
+                    </span>
+                  </td>
                   <td>{formatAmountOrBlank(item.rate)}</td>
-                  <td>{formatAmountOrBlank(item.amount)}</td>
+                  <td className="item-amount-cell">
+                    {formatAmountOrBlank(item.amount)}
+                    {onToggleDelivered && (
+                      <DeliveredBox item={item} onToggle={onToggleDelivered} />
+                    )}
+                  </td>
                 </tr>
               );
             }
@@ -72,13 +83,16 @@ export default function BillDocument({
                 </tr>
               );
             }
-            return (
-              <tr key={row.key} data-bill-row data-row-key={row.key} className="previous-amount-document-row">
-                <td colSpan="3" />
-                <td className="invoice-adjustment-label">Previous amount</td>
-                <td className="invoice-adjustment-value">{formatAmount(row.value)}</td>
-              </tr>
-            );
+            if (row.kind === "adjustment") {
+              return (
+                <tr key={row.key} data-bill-row data-row-key={row.key} className="adjustment-document-row">
+                  <td colSpan="3" />
+                  <td className="invoice-adjustment-label">{row.label}</td>
+                  <td className="invoice-adjustment-value">{formatAmount(row.value)}</td>
+                </tr>
+              );
+            }
+            return null;
           })}
         </tbody>
         {showFooter && (

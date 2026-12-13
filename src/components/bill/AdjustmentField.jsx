@@ -1,25 +1,20 @@
 import { clearOnEscape, moveBackAtStart } from "../../utils/focus";
 
-export default function PreviousAmountField({
-  value,
-  onChange,
-  inputRef,
-  previousInputRef,
-  printButtonRef,
-}) {
+// one amount below the charges, like previous amount or amount received (+ adds, - subtracts)
+export default function AdjustmentField({ id, label, value, onChange, inputRef, previousInputRef, nextRef }) {
   return (
-    <section className="previous-amount-section" aria-label="Previous amount adjustment">
+    <section className="previous-amount-section" aria-label={`${label} adjustment`}>
       <div className="bill-grid previous-amount-row">
-        <label htmlFor="previousAmount">
-          <strong>Previous amount</strong>
+        <label htmlFor={id}>
+          <strong>{label}</strong>
         </label>
         <input
-          id="previousAmount"
+          id={id}
           ref={inputRef}
           type="text"
           inputMode="decimal"
           value={value}
-          aria-label="Previous amount"
+          aria-label={label}
           onChange={(event) => {
             if (/^-?\d*\.?\d*$/.test(event.target.value)) onChange(event.target.value);
           }}
@@ -28,7 +23,7 @@ export default function PreviousAmountField({
             if (moveBackAtStart(event, previousInputRef.current)) return;
             if (event.key === "Enter") {
               event.preventDefault();
-              printButtonRef.current?.focus();
+              nextRef.current?.focus();
             }
           }}
         />

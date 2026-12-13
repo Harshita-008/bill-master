@@ -98,6 +98,16 @@
 .simple-document-table th,
 .simple-document-table td { border: 0; padding: 1.5mm .5mm; font-weight: 400; text-align: left; vertical-align: top; }
 .simple-document-table th { font-weight: 700; }
+.item-amount-cell { position: relative; }
+.delivered-box {
+  position: absolute; top: 50%; right: -9mm; transform: translateY(-50%);
+  width: 4.5mm; height: 4.5mm; margin: 0; cursor: pointer; accent-color: #c07a00;
+}
+.delivered-mark {
+  padding: 0 1mm; margin: 0 -1mm;
+  background: linear-gradient(transparent 12%, #ffe74c 12%, #ffe74c 88%, transparent 88%);
+  border-radius: 1mm;
+}
 .simple-document-table .qty-column { width: 8%; }
 .simple-document-table .per-column { width: 10%; }
 .simple-document-table .items-column { width: 48%; }
@@ -105,8 +115,8 @@
 .simple-document-table .amount-column { width: 19%; }
 .simple-document-table th:nth-child(4), .simple-document-table td:nth-child(4),
 .simple-document-table th:nth-child(5), .simple-document-table td:nth-child(5) { text-align: right; }
-.previous-amount-document-row .invoice-adjustment-label,
-.previous-amount-document-row .invoice-adjustment-value { font-weight: 700; text-align: right; }
+.adjustment-document-row .invoice-adjustment-label,
+.adjustment-document-row .invoice-adjustment-value { font-weight: 700; text-align: right; }
 /* total, brought forward and carried forward lines */
 .simple-document-table .total-line td { font-weight: 700; }
 .simple-document-table tfoot td { padding-top: 2.5mm; }

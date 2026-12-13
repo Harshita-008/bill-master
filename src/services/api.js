@@ -47,6 +47,13 @@ const browserFallback = {
   async getBill(id) {
     return read(STORAGE.bills).find((bill) => bill.id === Number(id)) || null;
   },
+  async setItemDelivered(itemId, delivered) {
+    const bills = read(STORAGE.bills);
+    const item = bills.flatMap((bill) => bill.items || []).find((entry) => entry.id === itemId);
+    if (item) item.delivered = Boolean(delivered);
+    write(STORAGE.bills, bills);
+    return { updated: Boolean(item) };
+  },
   async deleteBill(id) {
     const bills = read(STORAGE.bills);
     const remaining = bills.filter((bill) => bill.id !== Number(id));
@@ -236,6 +243,9 @@ const browserFallback = {
   },
   async quitApp() {
     window.close();
+  },
+  async focusApp() {
+    window.focus();
   },
   async recordActivity(kind, entry) {
     const key = `billmaster.preview.activity.${kind}`;

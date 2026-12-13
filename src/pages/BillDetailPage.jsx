@@ -22,6 +22,15 @@ export default function BillDetailPage() {
     navigate("/print");
   };
 
+  // tick shows on screen at once, then is saved
+  const toggleDelivered = (itemId, delivered) => {
+    setBill((current) => ({
+      ...current,
+      items: current.items.map((item) => (item.id === itemId ? { ...item, delivered } : item)),
+    }));
+    api.setItemDelivered(itemId, delivered);
+  };
+
   const removeBill = async () => {
     const confirmed = window.confirm(
       `Delete bill #${String(bill.id).padStart(4, "0")} for ${bill.companyName}? This cannot be undone.`,
@@ -84,7 +93,7 @@ export default function BillDetailPage() {
         aria-label="Scrollable saved bill"
         tabIndex="0"
       >
-        <PaginatedBill bill={bill} pageSize="A4" />
+        <PaginatedBill bill={bill} pageSize="A4" onToggleDelivered={toggleDelivered} />
       </div>
     </div>
   );
