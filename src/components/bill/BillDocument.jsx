@@ -57,7 +57,7 @@ export default function BillDocument({
                   <td>{item.quantity || ""}</td>
                   <td>{item.per}</td>
                   <td className="item-document-name-cell">
-                    <span className={onToggleDelivered && item.delivered ? "delivered-mark" : undefined}>
+                    <span className={item.delivered ? "delivered-mark" : undefined}>
                       {item.itemName}
                     </span>
                   </td>

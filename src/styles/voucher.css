@@ -59,8 +59,9 @@
 .voucher .ledger-autocomplete .input-icon { display: none; }
 
 /* only the item rows scroll, charges stay fixed below like tally */
-.voucher-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 6px; }
-.items-section { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.voucher-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 6px; overflow-y: auto; scrollbar-width: thin; }
+/* never squeezed below its rows and total, a short screen scrolls instead of overlapping */
+.items-section { flex: 1 0 auto; min-height: 0; display: flex; flex-direction: column; }
 /* always room for at least 10 item rows before they start to scroll */
 .items-section .rows { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 .voucher .items-section .rows { min-height: 216px; }

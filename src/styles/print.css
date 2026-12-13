@@ -103,10 +103,18 @@
   position: absolute; top: 50%; right: -9mm; transform: translateY(-50%);
   width: 4.5mm; height: 4.5mm; margin: 0; cursor: pointer; accent-color: #c07a00;
 }
+/* highlighter pen look, also on paper: light enough that black text stays sharp */
 .delivered-mark {
   padding: 0 1mm; margin: 0 -1mm;
-  background: linear-gradient(transparent 12%, #ffe74c 12%, #ffe74c 88%, transparent 88%);
+  background: linear-gradient(transparent 12%, #fff176 12%, #fff176 88%, transparent 88%);
   border-radius: 1mm;
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* black and white printers turn yellow almost white, so paper and its preview use grey */
+.preview-canvas .delivered-mark {
+  background: linear-gradient(transparent 8%, #c8c8c8 8%, #c8c8c8 92%, transparent 92%);
 }
 .simple-document-table .qty-column { width: 8%; }
 .simple-document-table .per-column { width: 10%; }
@@ -153,6 +161,9 @@
 
 @media print {
   @page { margin: 0; }
+  .delivered-mark {
+    background: linear-gradient(transparent 8%, #c8c8c8 8%, #c8c8c8 92%, transparent 92%) !important;
+  }
   .no-print { display: none !important; }
   html, body, #root, .app-shell, .print-main,
   .preview-layout, .preview-canvas, .preview-paper-frame, .bill-preview-stack {

@@ -72,6 +72,24 @@ describe("BillDocument", () => {
     expect(screen.queryByText("-100.00")).toBeNull();
   });
 
+  it("prints a delivered item highlighted, without the tick box", () => {
+    const { container } = render(React.createElement(BillDocument, {
+      bill: {
+        companyName: "Acme",
+        items: [
+          { id: 1, itemName: "Toner", quantity: 1, rate: 500, per: "PC", amount: 500, delivered: true },
+          { id: 2, itemName: "Drum", quantity: 1, rate: 300, per: "PC", amount: 300, delivered: false },
+        ],
+        charges: [],
+        grandTotal: 800,
+      },
+    }));
+
+    expect(container.querySelector(".delivered-mark")?.textContent).toBe("Toner");
+    expect(container.querySelectorAll(".delivered-mark")).toHaveLength(1);
+    expect(container.querySelector(".delivered-box")).toBeNull();
+  });
+
   it("prints amount received below previous amount", () => {
     const { container } = render(React.createElement(BillDocument, {
       bill: {
