@@ -8,6 +8,7 @@ import {
   getPersistentUserDataPath,
   migrateLegacyDatabase,
 } from "./data-storage.js";
+import { customerName, devPort, loadCustomer } from "./customer.js";
 import { hasAnyDatabase } from "./db/files.js";
 import { exportInsights } from "./export-insights.js";
 import { printPage } from "./print-job.js";
@@ -46,7 +47,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isDev = !app.isPackaged;
 const originalUserDataPath = app.getPath("userData");
 if (!isDev) {
-  app.setPath("userData", getPersistentUserDataPath(app.getPath("appData")));
+  app.setPath("userData", getPersistentUserDataPath(app.getPath("appData"), loadCustomer().dataFolder));
+} else if (customerName() !== "base") {
+  // own test profile, so a shop can stay open next to BillMaster
+  app.setPath("userData", `${originalUserDataPath}-${customerName()}`);
 }
 let mainWindow = null;
 let printerCache = [];
@@ -107,7 +111,7 @@ function registerHandlers() {
 
 function createWindow() {
   mainWindow = createMainWindow({
-    icon: path.join(__dirname, "../build/icon.ico"),
+    icon: path.join(__dirname, "..", loadCustomer().icon),
     preload: path.join(__dirname, "preload.cjs"),
   });
   mainWindow.on("closed", () => { mainWindow = null; });
@@ -116,7 +120,7 @@ function createWindow() {
   loadPrinters(mainWindow.webContents).catch(() => {});
 
   if (isDev) {
-    mainWindow.loadURL("http://localhost:5173");
+    mainWindow.loadURL(`http://localhost:${devPort()}`);
   } else {
     mainWindow.loadFile(path.join(__dirname, "../dist/index.html"));
   }
@@ -134,8 +138,9 @@ if (!app.requestSingleInstanceLock()) {
 
 function startApp() {
   const dataFolder = isDev ? path.join(__dirname, "..") : app.getPath("userData");
-  // first run only: bring over data from older install locations
-  if (!isDev && !hasAnyDatabase(dataFolder)) {
+  // first run of the base app only: bring over data from older install locations,
+  // other shops always start with empty databases of their own
+  if (!isDev && customerName() === "base" && !hasAnyDatabase(dataFolder)) {
     const appDataPath = app.getPath("appData");
     migrateLegacyDatabase(path.join(dataFolder, DATABASE_FILE_NAME), [
       path.join(originalUserDataPath, DATABASE_FILE_NAME),

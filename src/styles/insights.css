@@ -1,10 +1,6 @@
 /* insights page: amber bars on light cards */
 .insights {
-  --chart: #b87300;
   --chart-track: color-mix(in srgb, var(--text) 8%, var(--surface));
-  --series-1: #00839c;
-  --series-2: #c07a00;
-  --series-3: #3b4a9e;
   display: flex;
   flex-direction: column;
   gap: 16px;

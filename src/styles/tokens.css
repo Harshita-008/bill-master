@@ -34,6 +34,12 @@
 
   --radius: 3px;
   --header-bg: #0b2c35;
+
+  /* insights charts */
+  --chart: #b87300;
+  --series-1: #00839c;
+  --series-2: #c07a00;
+  --series-3: #3b4a9e;
 }
 
 /* light mode keeps the same amber, on a pale teal page */

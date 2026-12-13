@@ -9,7 +9,7 @@ describe("desktop application icon", () => {
     expect(packageJson.build.win.icon).toBe("build/icon.ico");
     expect(packageJson.build.win.signAndEditExecutable).not.toBe(false);
     expect(packageJson.build.files).toContain("build/icon.ico");
-    expect(mainSource).toContain('icon: path.join(__dirname, "../build/icon.ico")');
+    expect(mainSource).toContain('icon: path.join(__dirname, "..", loadCustomer().icon)');
     expect(existsSync("build/icon.ico")).toBe(true);
     expect(existsSync("public/billmaster-icon.png")).toBe(true);
   });
@@ -20,7 +20,7 @@ describe("desktop application icon", () => {
 
     expect(packageJson.build.appId).toBe("com.billmaster.desktop");
     expect(packageJson.build.nsis.deleteAppDataOnUninstall).toBe(false);
-    expect(mainSource).toContain('getPersistentUserDataPath(app.getPath("appData"))');
+    expect(mainSource).toContain('getPersistentUserDataPath(app.getPath("appData"), loadCustomer().dataFolder)');
     expect(mainSource).toContain('app.on("before-quit", closeDatabase)');
   });
 });

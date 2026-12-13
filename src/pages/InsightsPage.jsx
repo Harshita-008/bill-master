@@ -8,6 +8,7 @@ import SavingRing from "../components/insights/SavingRing";
 import SizeTimes from "../components/insights/SizeTimes";
 import StatTiles from "../components/insights/StatTiles";
 import PageHeader from "../components/ui/PageHeader";
+import customer from "../config/customer";
 import { api } from "../services/api";
 import { formatLakh } from "../utils/insights/format";
 import { shortDate } from "../utils/insights/period";
@@ -47,7 +48,7 @@ export default function InsightsPage() {
     <div className="insights">
       <PageHeader
         eyebrow="Insights"
-        title="How BillMaster is used"
+        title={`How ${customer.appName} is used`}
         description={`Recorded on this laptop ${since}. Bills count when they are first printed or saved, even if deleted later.`}
         actions={(
           <>

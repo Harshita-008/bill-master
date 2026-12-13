@@ -1,6 +1,9 @@
 import { useCallback, useEffect } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Moon, Sun } from "lucide-react";
+import customer from "../../config/customer";
+import logo from "../../config/logo";
+import Wordmark from "../ui/Wordmark";
 import { useTheme } from "../../context/theme-context";
 import { clearEditorDrafts } from "../../utils/editorDrafts";
 import TodayChip from "./TodayChip";
@@ -70,9 +73,11 @@ export default function AppShell() {
   return (
     <div className={`app-shell ${isHome ? "home-route" : ""} ${isPrint ? "print-route" : ""} ${isBillDetail ? "bill-detail-route" : ""}`}>
       <header className="topbar no-print">
-        <button className="brand" onClick={() => navigate("/")} aria-label="BillMaster home">
-          <img className="brand-mark" src="./billmaster-icon.png" alt="" />
-          <span>BillMaster</span>
+        <button className="brand" onClick={() => navigate("/")} aria-label={`${customer.appName} home`}>
+          <img className="brand-mark" src={logo} alt="" />
+          {customer.wordmark
+            ? <Wordmark name={customer.appName} className="brand-wordmark" />
+            : <span>{customer.appName}</span>}
         </button>
         <div className="topbar-actions">
           {isHome && <TodayChip />}

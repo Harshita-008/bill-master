@@ -29,6 +29,12 @@ describe("persistent application data", () => {
       .toBe(path.join(appDataPath, "BillMaster"));
   });
 
+  it("keeps each shop's data in its own folder", () => {
+    const appDataPath = path.join("Users", "Example", "AppData", "Roaming");
+    expect(getPersistentUserDataPath(appDataPath, "Sharma Billing"))
+      .toBe(path.join(appDataPath, "Sharma Billing"));
+  });
+
   it("copies a legacy database and its SQLite sidecars without deleting the source", () => {
     const root = makeTemporaryDirectory();
     const source = path.join(root, "bill-master", DATABASE_FILE_NAME);

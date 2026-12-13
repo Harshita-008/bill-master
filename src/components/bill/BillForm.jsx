@@ -5,6 +5,7 @@ import ChargesSection from "./ChargesSection";
 import LedgerAutocomplete from "./LedgerAutocomplete";
 import LedgerDialog from "./LedgerDialog";
 import AdjustmentField from "./AdjustmentField";
+import { hasFeature } from "../../config/customer";
 import { api } from "../../services/api";
 import { formatCurrency } from "../../utils/formatters";
 import { focusAtStart, prepareOverwriteOnType } from "../../utils/focus";
@@ -26,11 +27,14 @@ export default function BillForm({
   const firstChargeInputRef = useRef(null);
   const lastChargeInputRef = useRef(null);
   const fallbackPrintButtonRef = useRef(null);
-  const previousAmountInputRef = useRef(null);
-  const fallbackReceivedInputRef = useRef(null);
+  const fallbackLastBoxRef = useRef(null);
+  const ownPreviousAmountRef = useRef(null);
   const printButtonRef = providedPrintButtonRef || fallbackPrintButtonRef;
-  // backspace on print comes back to the last box, amount received
-  const amountReceivedInputRef = providedLastChargeInputRef || fallbackReceivedInputRef;
+  const showReceived = hasFeature("amountReceived");
+  // backspace on print comes back to the last box: amount received, or previous amount when it is off
+  const lastBoxRef = providedLastChargeInputRef || fallbackLastBoxRef;
+  const previousAmountInputRef = showReceived ? ownPreviousAmountRef : lastBoxRef;
+  const amountReceivedInputRef = lastBoxRef;
 
   // open with the cursor on the ledger name, even after printing
   useEffect(() => {
@@ -122,17 +126,19 @@ export default function BillForm({
             onChange={form.setPreviousAmount}
             inputRef={previousAmountInputRef}
             previousInputRef={lastChargeInputRef}
-            nextRef={amountReceivedInputRef}
+            nextRef={showReceived ? amountReceivedInputRef : printButtonRef}
           />
-          <AdjustmentField
-            id="amountReceived"
-            label="Amount received"
-            value={form.bill.amountReceived}
-            onChange={form.setAmountReceived}
-            inputRef={amountReceivedInputRef}
-            previousInputRef={previousAmountInputRef}
-            nextRef={printButtonRef}
-          />
+          {showReceived && (
+            <AdjustmentField
+              id="amountReceived"
+              label="Amount received"
+              value={form.bill.amountReceived}
+              onChange={form.setAmountReceived}
+              inputRef={amountReceivedInputRef}
+              previousInputRef={previousAmountInputRef}
+              nextRef={printButtonRef}
+            />
+          )}
         </div>
         <div className="grand-total">
           <div><span>Amount payable</span><small>Positive amounts add · Negative amounts subtract</small></div>

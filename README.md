@@ -22,6 +22,8 @@ user's own computer.
   items come out with a grey mark so they show clearly on a black and white
   printer. The tick box itself is never printed.
 - Light and dark themes
+- One base app for many shops: each shop can get its own name, logo, colours
+  and home page, with all the billing features of the base app
 - Fully offline operation after installation
 
 ## Requirements
@@ -62,6 +64,39 @@ npm.cmd run dist
 The generated installer is written to `release/`. Build output and installers
 are intentionally excluded from Git.
 
+## Other shops
+
+BillMaster is the base app. The same app can be made for other shops with
+their own name, logo and colours, without changing the base. For example,
+Fujylami has its own logo, plum colours and home page, but everything else
+works the same as BillMaster.
+
+How it works:
+
+- Every shop has a folder in `customers/`. `customers/base` is BillMaster.
+- In that folder, `customer.json` has the shop's name, logo, icon and colours.
+- The app reads this file when it opens. All shops share the same code, so a
+  fix in BillMaster reaches every shop.
+
+To open or build a shop, use its folder name:
+
+```powershell
+# open Fujylami locally, it can stay open next to BillMaster
+npm.cmd run shop -- fujylami
+
+# build the Fujylami installer into release/fujylami/
+npm.cmd run dist -- fujylami
+```
+
+Each shop is a separate app:
+
+- It installs next to BillMaster and does not replace it.
+- It keeps its data in its own folder.
+- The installer never has any data from this laptop, so a new shop starts empty.
+- An updated installer keeps the shop's old bills, items and challans.
+
+To add a new shop, see [customers/README.md](customers/README.md).
+
 ## Local data
 
 BillMaster keeps its data in three separate SQLite files, so one can be deleted
@@ -74,7 +109,8 @@ without touching the others:
 | `billmaster-items.db` | Items with rate and per, and ledger names |
 
 During development the files live in the project directory. Packaged
-installations keep them in the per-user `%APPDATA%\BillMaster` directory, which
+installations keep them in the per-user `%APPDATA%\BillMaster` directory (or
+the shop's own folder, like `%APPDATA%\Fujylami`), which
 is kept when BillMaster is upgraded, reinstalled, or uninstalled. To clear one
 part, close BillMaster and delete that file together with its `-wal` and `-shm`
 files; an empty one is created on the next start.
@@ -98,7 +134,8 @@ electron/   Electron main process, printing, and SQLite access
 src/        React application, components, hooks, pages, styles, and tests
 public/     Browser-facing static assets
 build/      Application icon assets used by electron-builder
-scripts/    Local database and import maintenance scripts
+customers/  One folder per shop with its name, logo, icon and colours
+scripts/    Shop installer build and local maintenance scripts
 ```
 
 ## Planned improvements
@@ -115,8 +152,8 @@ scripts/    Local database and import maintenance scripts
   using it every day showed the real problems small shops face with billing.
   The goal is a product where any shop can be onboarded, with one common base
   for billing, challans, item search, saved records, and printing, and each
-  shop's own customisations on top, such as its name and logo, item list
-  imported from Excel, bill layout, and printer setup.
+  shop's own customisations on top. Name, logo, colours and home page can
+  already be set per shop; next are bill layout and printer setup per shop.
 - **Cloud backup:** a daily automatic backup of bills, challans, items, and
   stock to the cloud with one click restore, so records are safe if the laptop
   fails and can be checked from another device.

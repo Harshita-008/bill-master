@@ -4,8 +4,8 @@ import path from "node:path";
 export const APP_DATA_DIRECTORY = "BillMaster";
 export const DATABASE_FILE_NAME = "billmaster.db";
 
-export function getPersistentUserDataPath(appDataPath) {
-  return path.join(appDataPath, APP_DATA_DIRECTORY);
+export function getPersistentUserDataPath(appDataPath, folder = APP_DATA_DIRECTORY) {
+  return path.join(appDataPath, folder);
 }
 
 export function migrateLegacyDatabase(targetDatabasePath, legacyDatabasePaths = []) {

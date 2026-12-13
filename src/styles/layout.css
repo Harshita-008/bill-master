@@ -31,6 +31,7 @@
   width: 36px; height: 36px; display: block; border-radius: var(--radius); object-fit: cover;
   box-shadow: 0 8px 25px var(--glow), 0 0 22px var(--glow-soft);
 }
+.brand-wordmark img { height: 19px; }
 .topbar-actions { display: flex; gap: 9px; }
 .app-main { width: min(1180px, 90vw); margin: 0 auto; padding: 54px 0 80px; }
 .page-header { display: flex; justify-content: space-between; gap: 40px; align-items: flex-end; margin-bottom: 34px; }

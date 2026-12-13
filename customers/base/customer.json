@@ -1,0 +1,12 @@
+{
+  "appName": "BillMaster",
+  "appId": "com.billmaster.desktop",
+  "dataFolder": "BillMaster",
+  "icon": "build/icon.ico",
+  "features": {
+    "challans": true,
+    "insights": true,
+    "amountReceived": true,
+    "deliveredTick": true
+  }
+}

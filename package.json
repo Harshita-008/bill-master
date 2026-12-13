@@ -8,9 +8,10 @@
   "scripts": {
     "dev": "vite",
     "electron": "electron electron/main.js",
+    "shop": "node scripts/start-customer.mjs",
     "start": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && npm run electron\"",
     "build": "vite build",
-    "dist": "npm run build && electron-builder --win",
+    "dist": "node scripts/build-customer.mjs",
     "lint": "eslint .",
     "test": "vitest run"
   },

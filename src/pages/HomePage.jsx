@@ -1,13 +1,16 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import BillArt from "../components/home/BillArt";
+import { homeArtFor } from "../components/home/homeArt";
 import HomeHero from "../components/home/HomeHero";
 import QuickLinks from "../components/home/QuickLinks";
 import { homeTiles } from "../components/home/homeTiles";
+import customer, { hasFeature } from "../config/customer";
 import QuitDialog from "../components/ui/QuitDialog";
 import useConfirmExit from "../hooks/useConfirmExit";
 import { api } from "../services/api";
 import { clearSession } from "../utils/activitySession";
+
+const HomeArt = homeArtFor(customer.homeArt);
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -18,7 +21,7 @@ export default function HomePage() {
     clearSession("bill");
     clearSession("challan");
     const openInsights = (event) => {
-      if (event.altKey && event.key.toLowerCase() === "i") {
+      if (hasFeature("insights") && event.altKey && event.key.toLowerCase() === "i") {
         event.preventDefault();
         navigate("/insights");
       }
@@ -31,10 +34,10 @@ export default function HomePage() {
     <div className="home">
       <div className="home-left">
         <HomeHero onCreateBill={() => navigate("/bills/new")} />
-        <QuickLinks links={homeTiles} onOpen={navigate} />
+        <QuickLinks links={homeTiles.filter((tile) => hasFeature(tile.feature))} onOpen={navigate} />
       </div>
 
-      <BillArt />
+      <HomeArt />
 
       {exit.asking && <QuitDialog onYes={() => api.quitApp()} onNo={exit.stay} />}
     </div>

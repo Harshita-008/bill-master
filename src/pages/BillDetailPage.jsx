@@ -3,6 +3,7 @@ import { Edit3, Printer, Trash2 } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import PaginatedBill from "../components/bill/PaginatedBill";
 import PageHeader from "../components/ui/PageHeader";
+import { hasFeature } from "../config/customer";
 import { api } from "../services/api";
 
 export default function BillDetailPage() {
@@ -93,7 +94,7 @@ export default function BillDetailPage() {
         aria-label="Scrollable saved bill"
         tabIndex="0"
       >
-        <PaginatedBill bill={bill} pageSize="A4" onToggleDelivered={toggleDelivered} />
+        <PaginatedBill bill={bill} pageSize="A4" onToggleDelivered={hasFeature("deliveredTick") ? toggleDelivered : undefined} />
       </div>
     </div>
   );

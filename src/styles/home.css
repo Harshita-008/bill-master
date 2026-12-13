@@ -41,6 +41,9 @@
   letter-spacing: -0.055em;
 }
 
+/* a shop's name in its logo lettering instead of the plain title */
+.home-wordmark img { height: clamp(64px, 8vw, 104px); }
+
 .home-create {
   margin-top: 28px;
   padding: 14px 16px 14px 28px;
@@ -181,6 +184,71 @@
 .badge-items { left: 0; top: 330px; transform: rotate(-4deg); }
 .badge-challan { right: 10px; top: 120px; transform: rotate(5deg); }
 
+/* right side: invoice with the shop's own mark */
+.branded-art { position: relative; height: 560px; }
+
+.branded-art-back {
+  position: absolute;
+  left: 60px;
+  top: 90px;
+  width: 300px;
+  height: 400px;
+  border-radius: 22px;
+  background: var(--page-muted);
+  opacity: .35;
+  transform: rotate(-8deg);
+}
+
+.branded-art-paper {
+  position: absolute;
+  left: 110px;
+  top: 70px;
+  width: 310px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .6);
+  transform: rotate(3deg);
+}
+
+.branded-art-band {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--text);
+}
+.branded-art-band img { width: 58px; height: 58px; border-radius: 50%; }
+
+.branded-art-heading { flex: 1; }
+.branded-art-heading span {
+  display: block;
+  height: 9px;
+  margin: 6px 0;
+  border-radius: 5px;
+  background: var(--surface);
+}
+.branded-art-heading span + span { opacity: .5; }
+
+.branded-art-body { padding: 22px 24px 26px; }
+
+.branded-art-row { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+.branded-art-qty { width: 22px; height: 16px; border-radius: 4px; background: var(--surface-2); }
+.branded-art-line,
+.branded-art-amount { height: 7px; border-radius: 5px; background: var(--surface-3); }
+.branded-art-line { flex: 1; }
+
+.branded-art-total {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px solid var(--surface-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.branded-art-total span { width: 30%; height: 10px; border-radius: 5px; background: var(--text); }
+.branded-art-total b { width: 110px; height: 30px; border-radius: 15px; background: var(--accent); }
+
 /* date shown in the top bar on the home page */
 .today-chip {
   padding: 9px 14px;
@@ -197,5 +265,5 @@
 /* small screens drop the drawing */
 @media (max-width: 900px) {
   .home { grid-template-columns: 1fr; }
-  .bill-art { display: none; }
+  .bill-art, .branded-art { display: none; }
 }

@@ -22,4 +22,14 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 h1, h2, p { margin-top: 0; }
 
+/* logo lettering drawn in the current text colour, the picture only gives the size */
+.wordmark {
+  display: inline-block;
+  vertical-align: middle;
+  background: currentColor;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+}
+.wordmark img { display: block; opacity: 0; }
+
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

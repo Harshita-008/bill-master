@@ -1,0 +1,40 @@
+{
+  "appName": "Fujylami",
+  "appId": "com.billmaster.fujylami",
+  "dataFolder": "Fujylami",
+  "icon": "customers/fujylami/icon.ico",
+  "devPort": 5174,
+  "features": {
+    "challans": true,
+    "insights": true,
+    "amountReceived": true,
+    "deliveredTick": true
+  },
+  "homeTitle": "Fujylami",
+  "wordmark": "wordmark.png",
+  "homeArt": "branded",
+  "theme": {
+    "logo": "apple-tile.png",
+    "accent": "#c2287a",
+    "page": "#2a1236",
+    "colors": {
+      "header-bg": "#1f0c29",
+      "paper-bg": "#22102d",
+      "page-text": "#f6eefa",
+      "page-muted": "#c9b3d6",
+      "page-accent": "#ff7ab8",
+      "surface": "#f8f3fa",
+      "surface-2": "#efe5f3",
+      "surface-3": "#e4d6ea",
+      "text": "#2a1236",
+      "muted": "#6a5375",
+      "faint": "#8a7494",
+      "border": "rgba(42, 18, 54, 0.14)",
+      "accent-strong": "#8e1557",
+      "chart": "#c2287a",
+      "series-1": "#00839c",
+      "series-2": "#c2287a",
+      "series-3": "#6b3fa0"
+    }
+  }
+}

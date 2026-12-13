@@ -1,4 +1,5 @@
 import { LogOut } from "lucide-react";
+import customer from "../../config/customer";
 import ConfirmDialog from "./ConfirmDialog";
 
 export default function QuitDialog({ onYes, onNo }) {
@@ -7,7 +8,7 @@ export default function QuitDialog({ onYes, onNo }) {
       icon={LogOut}
       className="exit-dialog"
       title="Do you want to exit?"
-      message="BillMaster will close."
+      message={`${customer.appName} will close.`}
       onYes={onYes}
       onNo={onNo}
     />
