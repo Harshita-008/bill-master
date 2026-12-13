@@ -16,6 +16,11 @@ user's own computer.
 - Insights page (Alt+I on the home page) with bills and challans made per day,
   week, month, and year, average time per bill, days used, and total billed,
   exportable as a PDF report; bills keep counting even after they are deleted
+- Delivered tick on saved bills: open a saved bill and tick the small box at the
+  end of a row once that item is delivered. The item name gets highlighted like
+  a highlighter pen. The tick is saved, and when you print the bill the ticked
+  items come out with a grey mark so they show clearly on a black and white
+  printer. The tick box itself is never printed.
 - Light and dark themes
 - Fully offline operation after installation
 
