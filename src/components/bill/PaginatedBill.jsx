@@ -33,6 +33,7 @@ export default function PaginatedBill({
     if (allRows.length && rowElements.length !== allRows.length) return;
 
     const headerHeight = (documentElement.querySelector(".simple-document-header")?.offsetHeight || 0)
+      + (documentElement.querySelector(".bill-title")?.offsetHeight || 0)
       + pagePixels.headerGap;
     const tableHeaderHeight = documentElement.querySelector("thead")?.offsetHeight || 0;
     const footerHeight = documentElement.querySelector("tfoot")?.offsetHeight || 0;
@@ -48,7 +49,7 @@ export default function PaginatedBill({
       continuationPageCapacity: Math.max(1, contentHeight - tableHeaderHeight),
       footerHeight,
       // brought forward row looks like the total row, so it is the same height
-      broughtForwardHeight: footerHeight,
+      broughtForwardHeight: documentElement.querySelector("tfoot .total-line")?.offsetHeight || footerHeight,
     });
     const currentSignature = pages.map((page) => page.map((row) => row.key).join("|")).join("::");
     const nextSignature = nextPages.map((page) => page.map((row) => row.key).join("|")).join("::");

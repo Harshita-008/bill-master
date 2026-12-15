@@ -2,6 +2,7 @@ import React from "react";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import BillDocument from "./BillDocument";
+import { billLayoutFor } from "../../config/billLayout";
 
 afterEach(cleanup);
 
@@ -121,5 +122,67 @@ describe("BillDocument", () => {
     expect(lines[1]).toBe("Brought forward300.00");
     expect(lines.at(-1)).toBe("Carried forward350.00");
     expect(screen.queryByText("Total")).toBeNull();
+  });
+
+  it("keeps the base columns with no title or note", () => {
+    const { container } = render(React.createElement(BillDocument, {
+      bill: { companyName: "Acme", items: [], charges: [], grandTotal: 0 },
+      layout: billLayoutFor(),
+    }));
+
+    const heads = [...container.querySelectorAll("th")].map((cell) => cell.textContent);
+    expect(heads).toEqual(["Qty", "Per", "Items", "Rate", "Amount"]);
+    expect(container.querySelector(".bill-title")).toBeNull();
+    expect(container.querySelector(".bill-note-row")).toBeNull();
+  });
+
+  describe("a shop bill with its own layout", () => {
+    const layout = billLayoutFor({
+      title: "ESTIMATE",
+      note: "GST EXTRA AS APPLICABLE",
+      columns: ["slNo", "particulars", "qtyPer", "rate", "amount"],
+    });
+    const bill = {
+      companyName: "Acme",
+      items: [
+        { id: 1, itemName: "Toner", quantity: 2, per: "pcs", rate: 500, amount: 1000 },
+        { id: 2, itemName: "Drum", quantity: 1, per: "", rate: 300, amount: 300 },
+      ],
+      charges: [{ name: "Freight", amount: 50 }],
+      grandTotal: 1350,
+    };
+
+    it("shows Sl no., Particulars, Qty, Rate and Amount in that order", () => {
+      const { container } = render(React.createElement(BillDocument, { bill, layout }));
+
+      const heads = [...container.querySelectorAll("th")].map((cell) => cell.textContent);
+      expect(heads).toEqual(["Sl no.", "Particulars", "Qty", "Rate", "Amount"]);
+      const cells = (row) => [...row.querySelectorAll("td")].map((cell) => cell.textContent);
+      const rows = container.querySelectorAll("tbody tr");
+      expect(cells(rows[0])).toEqual(["1", "Toner", "2 pcs", "500.00", "1,000.00"]);
+      expect(cells(rows[1])).toEqual(["2", "Drum", "1", "300.00", "300.00"]);
+      expect(cells(rows[2])).toEqual(["", "Freight", "", "", "50.00"]);
+    });
+
+    it("prints ESTIMATE before the header and the GST note after the total", () => {
+      const { container } = render(React.createElement(BillDocument, { bill, layout }));
+
+      expect(container.querySelector("article").firstChild.textContent).toBe("ESTIMATE");
+      const footLines = [...container.querySelectorAll("tfoot tr")].map((row) => row.textContent);
+      expect(footLines).toEqual(["Total1,350.00", "GST EXTRA AS APPLICABLE"]);
+    });
+
+    it("keeps ESTIMATE on the first page and the note on the last page only", () => {
+      const { container } = render(React.createElement(BillDocument, {
+        bill,
+        layout,
+        showHeader: false,
+        showFooter: false,
+        carriedForward: 1000,
+      }));
+
+      expect(container.querySelector(".bill-title")).toBeNull();
+      expect(container.querySelector(".bill-note-row")).toBeNull();
+    });
   });
 });

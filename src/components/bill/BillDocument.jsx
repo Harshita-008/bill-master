@@ -1,6 +1,7 @@
-import { formatAmount, formatAmountOrBlank, formatDateOnly } from "../../utils/formatters";
+import { formatAmount, formatDateOnly } from "../../utils/formatters";
 import { createBillRows } from "../../utils/billPagination";
-import DeliveredBox from "./DeliveredBox";
+import { billLayout } from "../../config/billLayout";
+import { ChargeCells, ItemCells } from "./BillCells";
 import TotalRow from "./TotalRow";
 
 export default function BillDocument({
@@ -16,7 +17,11 @@ export default function BillDocument({
   broughtForward = null,
   carriedForward = null,
   onToggleDelivered,
+  layout = billLayout,
 }) {
+  const { columns } = layout;
+  const span = columns.length;
+
   return (
     <article
       ref={documentRef}
@@ -24,6 +29,7 @@ export default function BillDocument({
       style={{ "--preview-scale": previewScale }}
       aria-label={pageNumber ? `Bill page ${pageNumber} of ${pageCount}` : undefined}
     >
+      {showHeader && layout.title && <p className="bill-title">{layout.title}</p>}
       {showHeader && (
         <header className="simple-document-header">
           <h1>{bill.companyName}</h1>
@@ -32,61 +38,34 @@ export default function BillDocument({
       )}
       <table className="simple-document-table">
         <colgroup>
-          <col className="qty-column" />
-          <col className="per-column" />
-          <col className="items-column" />
-          <col className="rate-column" />
-          <col className="amount-column" />
+          {columns.map((column) => <col key={column.key} className={column.className} />)}
         </colgroup>
         <thead>
           <tr>
-            <th>Qty</th>
-            <th>Per</th>
-            <th>Items</th>
-            <th>Rate</th>
-            <th>Amount</th>
+            {columns.map((column) => <th key={column.key}>{column.label}</th>)}
           </tr>
         </thead>
         <tbody>
-          {broughtForward !== null && <TotalRow label="Brought forward" amount={broughtForward} />}
+          {broughtForward !== null && <TotalRow label="Brought forward" amount={broughtForward} span={span} />}
           {rows.map((row) => {
             if (row.kind === "item") {
-              const item = row.value;
               return (
                 <tr key={row.key} data-bill-row data-row-key={row.key}>
-                  <td>{item.quantity || ""}</td>
-                  <td>{item.per}</td>
-                  <td className="item-document-name-cell">
-                    <span className={item.delivered ? "delivered-mark" : undefined}>
-                      {item.itemName}
-                    </span>
-                  </td>
-                  <td>{formatAmountOrBlank(item.rate)}</td>
-                  <td className="item-amount-cell">
-                    {formatAmountOrBlank(item.amount)}
-                    {onToggleDelivered && (
-                      <DeliveredBox item={item} onToggle={onToggleDelivered} />
-                    )}
-                  </td>
+                  <ItemCells columns={columns} row={row} onToggleDelivered={onToggleDelivered} />
                 </tr>
               );
             }
             if (row.kind === "charge") {
-              const charge = row.value;
               return (
                 <tr key={row.key} data-bill-row data-row-key={row.key}>
-                  <td />
-                  <td />
-                  <td>{charge.name}</td>
-                  <td />
-                  <td>{formatAmount(charge.amount)}</td>
+                  <ChargeCells columns={columns} charge={row.value} />
                 </tr>
               );
             }
             if (row.kind === "adjustment") {
               return (
                 <tr key={row.key} data-bill-row data-row-key={row.key} className="adjustment-document-row">
-                  <td colSpan="3" />
+                  <td colSpan={span - 2} />
                   <td className="invoice-adjustment-label">{row.label}</td>
                   <td className="invoice-adjustment-value">{formatAmount(row.value)}</td>
                 </tr>
@@ -96,10 +75,17 @@ export default function BillDocument({
           })}
         </tbody>
         {showFooter && (
-          <tfoot><TotalRow label="Total" amount={bill.grandTotal} /></tfoot>
+          <tfoot>
+            <TotalRow label="Total" amount={bill.grandTotal} span={span} />
+            {layout.note && (
+              <tr className="bill-note-row">
+                <td colSpan={span}>{layout.note}</td>
+              </tr>
+            )}
+          </tfoot>
         )}
         {!showFooter && carriedForward !== null && (
-          <tfoot><TotalRow label="Carried forward" amount={carriedForward} /></tfoot>
+          <tfoot><TotalRow label="Carried forward" amount={carriedForward} span={span} /></tfoot>
         )}
       </table>
     </article>

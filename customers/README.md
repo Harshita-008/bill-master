@@ -28,9 +28,29 @@ only this folder is different.
 | `homeTitle` | Big title on the home page (base shows "Estimate") |
 | `wordmark` | Picture of the shop name in its own lettering, used in place of the text |
 | `homeArt` | Picture on the right of the home page: `bill` or `branded` |
+| `bill` | How the printed bill looks, see below |
 | `theme` | Colours and logo, see below |
 
 If a feature is not in the list, it stays on.
+
+## Bill
+
+The base has no `bill`, so it prints the normal BillMaster bill. A shop can
+change it:
+
+```json
+"bill": {
+  "title": "ESTIMATE",
+  "note": "GST EXTRA AS APPLICABLE",
+  "columns": ["slNo", "particulars", "qtyPer", "rate", "amount"]
+}
+```
+
+- `title` is printed in the middle at the top of the first page.
+- `note` is printed in the middle under the total on the last page.
+- `columns` are the bill columns in order. You can use `slNo`, `qty`,
+  `qtyPer` (qty with its unit, like `2 pcs`), `per`, `items` or
+  `particulars` (the item name), `rate` and `amount`. Keep `amount` last.
 
 ## Theme
 

@@ -145,6 +145,18 @@
 }
 .page-a6 .simple-document-table th { padding-top: 0; }
 
+/* shop bills: other columns, a title on top and a note under the total */
+.simple-document-table .sl-column { width: 12%; }
+.simple-document-table .qty-per-column { width: 14%; }
+.simple-document-table .particulars-column { width: 40%; }
+.bill-title {
+  margin: 0; padding-bottom: 3mm;
+  font-size: 1.3em; font-weight: 700; letter-spacing: .25em; text-align: center;
+}
+.simple-document-table .bill-note-row td {
+  padding-top: 4mm; font-weight: 700; letter-spacing: .05em; text-align: center;
+}
+
 /* short windows: drop the intro line and tighten gaps so nothing scrolls */
 @media (max-height: 760px) {
   .print-controls { padding: 16px 22px; gap: 10px; }

@@ -11,6 +11,7 @@ import {
 import { customerName, devPort, loadCustomer } from "./customer.js";
 import { hasAnyDatabase } from "./db/files.js";
 import { exportInsights } from "./export-insights.js";
+import { exportItems } from "./export-items.js";
 import { printPage } from "./print-job.js";
 import { loadPrinterPapers, reloadPrinterPapers } from "./printer-paper.js";
 import {
@@ -77,6 +78,7 @@ function registerHandlers() {
   ipcMain.handle("items:list", (_, query, limit) => getItems(query, limit));
   ipcMain.handle("items:add", (_, names) => addItems(names));
   ipcMain.handle("items:import", (_, entries) => importItems(entries));
+  ipcMain.handle("items:export", () => exportItems(getItems("", null)));
   ipcMain.handle("items:delete", (_, id) => deleteItem(id));
   ipcMain.handle("items:delete-many", (_, ids) => deleteItems(ids));
   ipcMain.handle("items:update", (_, id, details) => updateItem(id, details));

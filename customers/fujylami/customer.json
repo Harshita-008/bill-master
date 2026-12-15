@@ -13,6 +13,11 @@
   "homeTitle": "Fujylami",
   "wordmark": "wordmark.png",
   "homeArt": "branded",
+  "bill": {
+    "title": "ESTIMATE",
+    "note": "GST EXTRA AS APPLICABLE",
+    "columns": ["slNo", "particulars", "qtyPer", "rate", "amount"]
+  },
   "theme": {
     "logo": "apple-tile.png",
     "accent": "#c2287a",

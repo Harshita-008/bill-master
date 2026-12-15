@@ -13,6 +13,8 @@ user's own computer.
 - Multi-sheet A6 and A4 bill printing with copy-count and guided front/back support
 - Create, save, edit, browse, and print challans
 - Import item names from every populated worksheet and column in Excel files
+- Export all items to Excel in the same format, so the list can be edited and
+  imported again
 - Insights page (Alt+I on the home page) with bills and challans made per day,
   week, month, and year, average time per bill, days used, and total billed,
   exportable as a PDF report; bills keep counting even after they are deleted
@@ -118,7 +120,7 @@ files; an empty one is created on the next start.
 Database files, spreadsheet imports, and SQLite WAL/SHM files are excluded by
 `.gitignore` and must not be committed.
 
-## Excel item import
+## Excel item import and export
 
 BillMaster reads every worksheet in `.xlsx`, `.xls`, and `.csv` files. A sheet
 with a header row such as `Item | Rate | Per` is read column by column: new
@@ -126,6 +128,10 @@ items are added, and a changed rate or per overrides the saved value. Blank
 cells never clear saved values. Sheets without rate or per headers are read as
 plain name lists. Imported spreadsheet files remain local and are not included
 in the repository.
+
+On the Items page, Export saves every item with its current rate and per into
+an Excel file with the same `Item | Rate | Per` columns. The file can be
+changed in Excel and imported again.
 
 ## Project structure
 

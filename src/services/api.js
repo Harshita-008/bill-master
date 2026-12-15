@@ -117,6 +117,12 @@ const browserFallback = {
     write(STORAGE.items, items);
     return result;
   },
+  async exportItems() {
+    const [XLSX, { itemWorkbook }] = await Promise.all([import("xlsx"), import("../../electron/item-sheet.js")]);
+    const items = await this.getItems("", null);
+    XLSX.writeFile(itemWorkbook(items), "items.xlsx");
+    return { saved: true, filePath: "items.xlsx", count: items.length };
+  },
   async deleteItem(id) {
     const items = read(STORAGE.items);
     write(STORAGE.items, items.filter((item) => item.id !== id));

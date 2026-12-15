@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { devPort, loadCustomer } from "./customer.js";
+import { BASE_COLUMNS, BILL_COLUMNS } from "../src/components/bill/billColumns.js";
 
 const build = JSON.parse(fs.readFileSync("package.json", "utf8")).build;
 
@@ -29,6 +30,17 @@ describe("customers", () => {
     expect(new Set(ids).size).toBe(shops.length);
     expect(new Set(folders).size).toBe(shops.length);
     expect(new Set(ports).size).toBe(shops.length);
+  });
+
+  it("only uses bill columns the app knows, with one name and one amount column", () => {
+    fs.readdirSync("customers", { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => loadCustomer(entry.name).bill?.columns ?? BASE_COLUMNS)
+      .forEach((columns) => {
+        columns.forEach((key) => expect(BILL_COLUMNS[key]).toBeTruthy());
+        expect(columns.filter((key) => BILL_COLUMNS[key].isName)).toHaveLength(1);
+        expect(columns.at(-1)).toBe("amount");
+      });
   });
 
   it("stops with a clear message for a shop that has no folder", () => {

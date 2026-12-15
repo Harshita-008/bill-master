@@ -19,6 +19,7 @@ export function createBillRows(bill) {
   const itemRows = (bill.items || []).map((item, index) => ({
     kind: "item",
     key: `item-${item.key || item.id || index}-${index}`,
+    number: index + 1,
     value: item,
   }));
   const chargeRows = (bill.charges || []).map((charge, index) => ({

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FileSpreadsheet, ListChecks, PackageOpen, Pencil, PencilLine, Plus, Search, Trash2, Upload } from "lucide-react";
+import { Download, FileSpreadsheet, ListChecks, PackageOpen, Pencil, PencilLine, Plus, Search, Trash2, Upload } from "lucide-react";
 import LedgerDialog from "../components/bill/LedgerDialog";
 import MultipleItemEditor from "../components/items/MultipleItemEditor";
 import NameExistsDialog from "../components/items/NameExistsDialog";
@@ -79,6 +79,15 @@ export default function ItemMasterPage() {
       await loadItems();
     } catch {
       setMessage("That sheet could not be read. Use an XLSX, XLS, or CSV file with item names.");
+    }
+  };
+
+  const exportFile = async () => {
+    try {
+      const result = await api.exportItems();
+      if (result.saved) setMessage(`${result.count} item${result.count === 1 ? "" : "s"} exported to ${result.filePath}`);
+    } catch {
+      setMessage("The items could not be exported. Close the file if it is open in Excel and try again.");
     }
   };
 
@@ -207,8 +216,9 @@ export default function ItemMasterPage() {
         </form>
         <div className="import-panel">
           <FileSpreadsheet size={25} />
-          <div><strong>Import from Excel</strong><span>New items are added, changed rates and units are updated</span></div>
+          <div><strong>Import or export Excel</strong><span>Import adds and updates items, export saves them in the same format</span></div>
           <button className="secondary-button" onClick={() => fileInput.current?.click()}><Upload size={17} /> Choose file</button>
+          <button className="secondary-button" onClick={exportFile} disabled={!items.length}><Download size={17} /> Export</button>
           <input ref={fileInput} className="visually-hidden" type="file" accept=".xlsx,.xls,.csv" onChange={handleFile} />
         </div>
       </div>

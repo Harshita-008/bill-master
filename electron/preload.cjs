@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
   getItems: (query, limit) => ipcRenderer.invoke("items:list", query, limit),
   addItems: (names) => ipcRenderer.invoke("items:add", names),
   importItems: (entries) => ipcRenderer.invoke("items:import", entries),
+  exportItems: () => ipcRenderer.invoke("items:export"),
   deleteItem: (id) => ipcRenderer.invoke("items:delete", id),
   deleteItems: (ids) => ipcRenderer.invoke("items:delete-many", ids),
   updateItem: (id, details) => ipcRenderer.invoke("items:update", id, details),
