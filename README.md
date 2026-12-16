@@ -103,7 +103,7 @@ To add a new shop, see [customers/README.md](customers/README.md).
 
 ## Local data
 
-BillMaster keeps its data in three separate SQLite files, so one can be deleted
+BillMaster keeps its data in four separate SQLite files, so one can be deleted
 without touching the others:
 
 | File | Holds |
@@ -111,6 +111,10 @@ without touching the others:
 | `billmaster-bills.db` | Bills, their item lines and charges |
 | `billmaster-challans.db` | Challans |
 | `billmaster-items.db` | Items with rate and per, and ledger names |
+| `billmaster-insights.db` | The Insights counts of every bill and challan made |
+
+The Insights counts have their own file, so they stay even when bills or
+challans are deleted in the app, or their files are deleted.
 
 During development the files live in the project directory. Packaged
 installations keep them in the per-user `%APPDATA%\BillMaster` directory (or

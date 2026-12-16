@@ -19,13 +19,31 @@ export function openActivityLog(db, table) {
   db.exec(logSchema(table));
 }
 
-// add saved records that are not in the log yet (older bills, or a missed entry)
-export function addMissingToLog(db, table, selectSql) {
-  db.exec(`
-    INSERT INTO ${table} (session, record_id, made_at, items, total, saved)
-    ${selectSql}
-    WHERE id NOT IN (SELECT record_id FROM ${table} WHERE record_id IS NOT NULL)
+const COLUMNS = "session, record_id, made_at, items, total, seconds, printed, saved";
+
+function hasTable(db, table) {
+  return Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(table));
+}
+
+// older versions kept the log inside the bills or challans file: move it to the log file,
+// then add saved records that are not logged yet (made before the log, or a missed entry)
+export function bringOverLog(logDb, sourceDb, table, savedSql) {
+  const oldRows = hasTable(sourceDb, table) ? sourceDb.prepare(`SELECT ${COLUMNS} FROM ${table}`).all() : [];
+  const insert = logDb.prepare(`
+    INSERT OR IGNORE INTO ${table} (${COLUMNS})
+    VALUES (@session, @record_id, @made_at, @items, @total, @seconds, @printed, @saved)
   `);
+
+  logDb.transaction(() => {
+    oldRows.forEach((row) => insert.run(row));
+    const logged = new Set(logDb.prepare(`SELECT record_id FROM ${table} WHERE record_id IS NOT NULL`).pluck().all());
+    sourceDb.prepare(savedSql).all()
+      .filter((row) => !logged.has(row.record_id))
+      .forEach((row) => insert.run(row));
+  })();
+
+  // only dropped once every row is safe in the log file
+  sourceDb.exec(`DROP TABLE IF EXISTS ${table}`);
 }
 
 function cleanEntry(entry) {

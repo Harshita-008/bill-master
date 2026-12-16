@@ -6,6 +6,7 @@ export const DB_FILES = {
   bills: "billmaster-bills.db",
   challans: "billmaster-challans.db",
   items: "billmaster-items.db",
+  insights: "billmaster-insights.db",
 };
 
 // older versions kept everything in this one file (it is split, then deleted)
