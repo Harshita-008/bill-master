@@ -16,7 +16,8 @@
   "bill": {
     "title": "ESTIMATE",
     "note": "GST EXTRA AS APPLICABLE",
-    "columns": ["slNo", "particulars", "qtyPer", "rate", "amount"]
+    "columns": ["slNo", "particulars", "qtyPer", "rate", "amount"],
+    "lines": true
   },
   "theme": {
     "logo": "apple-tile.png",

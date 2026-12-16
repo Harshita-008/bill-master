@@ -2,7 +2,7 @@ import { formatAmountOrBlank } from "../../utils/formatters";
 
 // every column a bill can show, each shop picks the ones it wants and their order
 export const BILL_COLUMNS = {
-  slNo: { label: "Sl no.", className: "sl-column", text: (item, number) => number },
+  slNo: { label: "Sl no.", className: "sl-column", cellClassName: "sl-cell", text: (item, number) => number },
   qty: { label: "Qty", className: "qty-column", text: (item) => item.quantity || "" },
   qtyPer: {
     label: "Qty",

@@ -6,6 +6,7 @@ export function billLayoutFor(settings = {}) {
   return {
     title: settings.title || "",
     note: settings.note || "",
+    lines: Boolean(settings.lines),
     columns: (settings.columns || BASE_COLUMNS).map((key) => ({ key, ...BILL_COLUMNS[key] })),
   };
 }

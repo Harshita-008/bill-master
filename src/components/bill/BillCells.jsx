@@ -19,7 +19,7 @@ export function ItemCells({ columns, row, onToggleDelivered }) {
         </td>
       );
     }
-    return <td key={column.key}>{column.text(item, row.number)}</td>;
+    return <td key={column.key} className={column.cellClassName}>{column.text(item, row.number)}</td>;
   });
 }
 

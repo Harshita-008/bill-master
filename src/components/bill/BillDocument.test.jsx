@@ -134,6 +134,7 @@ describe("BillDocument", () => {
     expect(heads).toEqual(["Qty", "Per", "Items", "Rate", "Amount"]);
     expect(container.querySelector(".bill-title")).toBeNull();
     expect(container.querySelector(".bill-note-row")).toBeNull();
+    expect(container.querySelector(".lined-bill")).toBeNull();
   });
 
   describe("a shop bill with its own layout", () => {
@@ -141,6 +142,22 @@ describe("BillDocument", () => {
       title: "ESTIMATE",
       note: "GST EXTRA AS APPLICABLE",
       columns: ["slNo", "particulars", "qtyPer", "rate", "amount"],
+      lines: true,
+    });
+
+    it("draws box lines when the shop asks for them", () => {
+      const { container } = render(React.createElement(BillDocument, { bill, layout }));
+      expect(container.querySelector("article").classList.contains("lined-bill")).toBe(true);
+    });
+
+    it("gives the previous amount label the whole row on a lined bill", () => {
+      const { container } = render(React.createElement(BillDocument, {
+        bill: { ...bill, previousAmount: 500 },
+        layout,
+      }));
+      const cells = container.querySelectorAll(".adjustment-document-row td");
+      expect(cells).toHaveLength(2);
+      expect(cells[0].colSpan).toBe(4);
     });
     const bill = {
       companyName: "Acme",

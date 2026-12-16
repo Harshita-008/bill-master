@@ -25,11 +25,11 @@ export default function BillDocument({
   return (
     <article
       ref={documentRef}
-      className={`bill-document page-${pageSize.toLowerCase()}`}
+      className={`bill-document page-${pageSize.toLowerCase()}${layout.lines ? " lined-bill" : ""}`}
       style={{ "--preview-scale": previewScale }}
       aria-label={pageNumber ? `Bill page ${pageNumber} of ${pageCount}` : undefined}
     >
-      {showHeader && layout.title && <p className="bill-title">{layout.title}</p>}
+      {showHeader && layout.title && <p className="bill-title"><span>{layout.title}</span></p>}
       {showHeader && (
         <header className="simple-document-header">
           <h1>{bill.companyName}</h1>
@@ -65,8 +65,11 @@ export default function BillDocument({
             if (row.kind === "adjustment") {
               return (
                 <tr key={row.key} data-bill-row data-row-key={row.key} className="adjustment-document-row">
-                  <td colSpan={span - 2} />
-                  <td className="invoice-adjustment-label">{row.label}</td>
+                  {/* lined bills give the label the whole row so it stays inside its box */}
+                  {!layout.lines && <td colSpan={span - 2} />}
+                  <td colSpan={layout.lines ? span - 1 : undefined} className="invoice-adjustment-label">
+                    {row.label}
+                  </td>
                   <td className="invoice-adjustment-value">{formatAmount(row.value)}</td>
                 </tr>
               );

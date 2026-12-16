@@ -156,6 +156,16 @@
 .simple-document-table .bill-note-row td {
   padding-top: 4mm; font-weight: 700; letter-spacing: .05em; text-align: center;
 }
+.simple-document-table .sl-cell { text-align: center; }
+
+/* box lines like a printed estimate book, black so they show on any printer */
+.lined-bill .simple-document-table th,
+.lined-bill .simple-document-table td {
+  border: 1px solid #000; padding-left: 1mm; padding-right: 1mm;
+}
+.lined-bill .simple-document-table th { text-align: center; }
+.lined-bill .simple-document-table .bill-note-row td { border: 0; }
+.lined-bill .bill-title span { padding: .5mm 2mm; border: 1px solid #000; }
 
 /* short windows: drop the intro line and tighten gaps so nothing scrolls */
 @media (max-height: 760px) {

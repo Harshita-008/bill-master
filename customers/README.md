@@ -42,7 +42,8 @@ change it:
 "bill": {
   "title": "ESTIMATE",
   "note": "GST EXTRA AS APPLICABLE",
-  "columns": ["slNo", "particulars", "qtyPer", "rate", "amount"]
+  "columns": ["slNo", "particulars", "qtyPer", "rate", "amount"],
+  "lines": true
 }
 ```
 
@@ -51,6 +52,8 @@ change it:
 - `columns` are the bill columns in order. You can use `slNo`, `qty`,
   `qtyPer` (qty with its unit, like `2 pcs`), `per`, `items` or
   `particulars` (the item name), `rate` and `amount`. Keep `amount` last.
+- `lines: true` draws box lines around every row and column, like a printed
+  estimate book.
 
 ## Theme
 
